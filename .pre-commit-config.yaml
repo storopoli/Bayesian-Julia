@@ -1,9 +1,9 @@
 repos:
   - repo: https://github.com/crate-ci/typos
-    rev: v1.16.23
+    rev: v1.53.0
     hooks:
       - id: typos
   - repo: https://github.com/qiaojunfeng/pre-commit-julia-format
-    rev: v0.1.1                # use the most recent version
+    rev: v0.2.1
     hooks:
     - id: julia-format         # formatter for Julia code

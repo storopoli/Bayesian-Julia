@@ -3,7 +3,6 @@ _rss/
 .DS_Store
 franklin
 franklin.pub
-node_modules/
 .vscode/
 
 ## Core latex/pdflatex auxiliary files:
