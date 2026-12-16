@@ -17,12 +17,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      # Required by julia-actions/cache.
-      actions: write
       contents: read
     env:
       # The tutorials sample 4 chains with `MCMCThreads()`.
       JULIA_NUM_THREADS: "auto"
+      # Build Julia package images for several x86-64 levels instead of the exact
+      # CPU of the runner that precompiles them. Hosted runners have different
+      # CPUs, and Julia rejects every image built for a CPU it is not running on,
+      # which would precompile everything again after a cache hit.
+      # These are the targets of Julia's own official x86-64 binaries.
+      JULIA_CPU_TARGET: "generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -34,8 +38,52 @@ jobs:
         uses: julia-actions/setup-julia@v3
         with:
           version: "1"
-      - uses: julia-actions/cache@v3
-      # Instantiate the environment, then build the site.
+      # Restores the newest depot saved for this Project.toml, by this branch or
+      # by master, so that a registry update only precompiles what changed.
+      # `julia-actions/cache` put the name of the workflow in its keys: pull
+      # requests never found the depot that the deploy on master had saved, and
+      # precompiled everything on their first run.
+      - name: Restore latest Julia depot
+        id: restore
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.julia/artifacts
+            ~/.julia/compiled
+            ~/.julia/packages
+            ~/.julia/registries
+            ~/.julia/scratchspaces
+          key: julia-${{ runner.os }}-${{ hashFiles('Project.toml') }}-
+          restore-keys: |
+            julia-${{ runner.os }}-${{ hashFiles('Project.toml') }}-
+      # `Manifest.toml` is not committed, so the versions are resolved afresh.
+      # The last line drops the package versions that the restored depot holds
+      # and this manifest no longer uses, so that the cache does not grow.
+      - name: Resolve and precompile
+        run: |
+          lscpu | grep "Model name"
+          julia --color=yes --project=. -e '
+            using Pkg, Dates
+            Pkg.instantiate()
+            Pkg.precompile()
+            Pkg.gc(; collect_delay=Day(0))'
+      # The key follows the resolved versions, so a new entry is saved whenever
+      # one of them changes. It is saved before the site is built, so that a
+      # failed build does not lose it.
+      - name: Compute cache key
+        id: key
+        run: echo "key=julia-${{ runner.os }}-${{ hashFiles('Project.toml') }}-${{ hashFiles('Manifest.toml') }}" >> "$GITHUB_OUTPUT"
+      - name: Save Julia depot
+        if: steps.restore.outputs.cache-matched-key != steps.key.outputs.key
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.julia/artifacts
+            ~/.julia/compiled
+            ~/.julia/packages
+            ~/.julia/registries
+            ~/.julia/scratchspaces
+          key: ${{ steps.key.outputs.key }}
       # `prerender=false`: the maths and the code highlighting are rendered in the
       # browser by the vendored KaTeX and highlight.js, so Node.js is not needed.
       # When a tutorial code block errors, Franklin prints a warning, publishes the
@@ -45,7 +93,6 @@ jobs:
         shell: bash
         run: |
           julia --color=yes --project=. -e '
-            using Pkg; Pkg.instantiate()
             using Franklin
             optimize(; prerender=false, minify=false, fail_on_warning=true)' 2>&1 | tee "$RUNNER_TEMP/build.log"
           ! grep -q "Franklin Warning" "$RUNNER_TEMP/build.log"
