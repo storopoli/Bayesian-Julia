@@ -742,7 +742,7 @@ inner(v::OneHotVector, A, w::OneHotVector) = A[v.ind, w.ind]
 # This results in an ecosystem that stimulates code sharing and code reuse in scientific computing that is
 # hard to match. For instance, if I plug a differential equation from [`OrdinaryDiffEq.jl`](https://docs.sciml.ai/OrdinaryDiffEq/stable/) into
 # a [`Turing.jl`](https://turinglang.org/) model I get a Bayesian differential equation model, *e.g.* a **Bayesian SIR model
-# for infectious disease**, which we'll do in [13. **Epidemiological Models using ODE Solvers in Turing**](/pages/13_epi_models/).
+# for infectious disease**, which we'll do in [14. **Epidemiological Models using ODE Solvers in Turing**](/pages/14_epi_models/).
 # If I plug a [`Flux.jl`](https://fluxml.ai/) neural network into a [`Turing.jl`](https://turinglang.org/)
 # model I get a **Bayesian neural network**! When I saw this type of code sharing I was blown away (and I still am).
 #

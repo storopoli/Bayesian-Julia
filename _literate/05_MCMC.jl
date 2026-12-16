@@ -1029,7 +1029,7 @@ save(joinpath(@OUTPUT, "funnel.png"), f; px_per_unit=2); # hide
 # \center{*Neal's Funnel*} \\
 
 # The way out is to change the model instead of the sampler. I will show you how in
-# [12. **Computational Tricks with Turing**](/pages/12_Turing_tricks/).
+# [13. **Computational Tricks with Turing**](/pages/13_Turing_tricks/).
 
 # ## "I understood nothing..."
 
@@ -1196,7 +1196,7 @@ save(joinpath(@OUTPUT, "rankplot_bad_chain.svg"), f); # hide
 # Listed here from the simplest to the most complex:
 
 # 1. **Increase the number of iterations and chains**: First option is to increase the number of MCMC iterations and it is also possible to increase the number of parallel chains to be sampled. This helps with a low ESS, but it does not cure divergences. For those, try first a higher target acceptance rate, such as `NUTS(0.95)`, which makes the leapfrog steps smaller.
-# 2. **Model reparameterization**: the second option is to reparameterize the model. The most common case is to go from a centered parameterization (CP) to a non-centered parameterization (NCP). NCP is most useful in Multilevel Models, therefore we will cover NCP in [11. **Multilevel Models**](/pages/11_multilevel_models/).
+# 2. **Model reparameterization**: the second option is to reparameterize the model. The most common case is to go from a centered parameterization (CP) to a non-centered parameterization (NCP). NCP is most useful in Multilevel Models, therefore we will cover NCP in [12. **Multilevel Models**](/pages/12_multilevel_models/).
 # 3. **Collect more data**: sometimes the model is too complex and we need a larger sample to get stable estimates.
 # 4. **Rethink the model**: convergence failure when we have adequate sampling is usually due to a specification of priors and likelihood function that are not compatible with the data. In this case, it is necessary to rethink the data's generative process in which the model's assumptions are anchored.
 
@@ -1213,7 +1213,7 @@ save(joinpath(@OUTPUT, "rankplot_bad_chain.svg"), f); # hide
 # [^luckymetropolis]: or a not-drunk random-walk Metropolis 😂.
 # [^nuts]: NUTS is an algorithm that uses the leapfrog integrator and builds a binary tree whose leaf nodes are the states of the simulated particle. At each stage it doubles the size of the trajectory, with steps forward or backward in time. Once the simulated particle starts to retrace its trajectory, the tree construction is interrupted, and the next state of the Markov chain is drawn from the states in the tree. So the simulated particle never "turns around" so "No U-turn". For more details on the algorithm and how it relates to Hamiltonian dynamics see Hoffman & Gelman (2014).
 # [^rhat]: older references, such as Gelman & Rubin (1992) and Brooks & Gelman (1998), tolerate values up to 1.1 or 1.2.
-# [^QR]: furthermore, if you have high-correlated variables in your model, you can try a QR decomposition of the data matrix $X$. I will cover QR decomposition and other Turing's computational "tricks of the trade" in [12. **Computational Tricks with Turing**](/pages/12_Turing_tricks/).
+# [^QR]: furthermore, if you have high-correlated variables in your model, you can try a QR decomposition of the data matrix $X$. I will cover QR decomposition and other Turing's computational "tricks of the trade" in [13. **Computational Tricks with Turing**](/pages/13_Turing_tricks/).
 
 # ## References
 

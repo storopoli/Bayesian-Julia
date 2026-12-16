@@ -170,7 +170,7 @@ end;
 # The second line of the model deserves a closer look. If $z$ is a standard normal, then $\beta + \tau \cdot z$ is a normal with mean $\beta$ and
 # standard deviation $\tau$. So this is the same as writing $\beta_{k,j} \sim \text{Normal}(\beta_k, \tau_k)$, but here it is easier for the sampler.
 # It is called **non-centered parametrization** and it has its own section in
-# [12. **Computational Tricks with Turing**](/pages/12_Turing_tricks/).
+# [13. **Computational Tricks with Turing**](/pages/13_Turing_tricks/).
 
 # In Turing we can accomplish this as:
 

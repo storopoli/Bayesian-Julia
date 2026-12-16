@@ -440,6 +440,9 @@ save(joinpath(@OUTPUT, "posterior_predictive.svg"), f); # hide
 # Both also share a defect: they simulate occupations with prestige below 0% or above 100%, which is impossible. Neither
 # likelihood knows that our dependent variable is a percentage.
 
+# A figure like this one cannot tell us which of the two models predicts better. For that we need the tools of the next
+# tutorial, [11. **Model Comparison**](/pages/11_model_comparison/).
+
 # ## References
 
 # Duncan, O. D. (1961). A socioeconomic index for all occupations. In A. J. Reiss (Ed.), Occupations and Social Status. Free Press.

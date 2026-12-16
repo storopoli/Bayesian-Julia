@@ -2,4 +2,4 @@
 @def showall = true
 @def hascode = true
 
-\literate{/_literate/12_Turing_tricks.jl}
+\literate{/_literate/13_Turing_tricks.jl}

@@ -109,9 +109,10 @@ The first build runs every tutorial, so it takes a while.
 8. [**Bayesian Ordinal Regression**](https://bayesian.storopoli.com/pages/08_ordinal_reg/)
 9. [**Bayesian Regression with Count Data**](https://bayesian.storopoli.com/pages/09_count_reg/)
 10. [**Robust Bayesian Regression**](https://bayesian.storopoli.com/pages/10_robust_reg/)
-11. [**Multilevel Models (a.k.a. Hierarchical Models)**](https://bayesian.storopoli.com/pages/11_multilevel_models/)
-12. [**Computational Tricks with Turing (Non-Centered Parametrization and QR Decomposition)**](https://bayesian.storopoli.com/pages/12_Turing_tricks/)
-13. [**Epidemiological Models using ODE Solvers in Turing**](https://bayesian.storopoli.com/pages/13_epi_models/)
+11. [**Model Comparison**](https://bayesian.storopoli.com/pages/11_model_comparison/)
+12. [**Multilevel Models (a.k.a. Hierarchical Models)**](https://bayesian.storopoli.com/pages/12_multilevel_models/)
+13. [**Computational Tricks with Turing (Non-Centered Parametrization and QR Decomposition)**](https://bayesian.storopoli.com/pages/13_Turing_tricks/)
+14. [**Epidemiological Models using ODE Solvers in Turing**](https://bayesian.storopoli.com/pages/14_epi_models/)
 
 ## Datasets
 

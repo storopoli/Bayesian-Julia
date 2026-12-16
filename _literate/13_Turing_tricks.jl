@@ -299,7 +299,7 @@ P_neck(chain) = mean(chain[:y] .< -5)
 # It should be in almost 5% of the draws. The centered chains have never been there.
 
 # How would we implement this in a real-world model in Turing? Let's go back to the `cheese` random-intercept model
-# in [11. **Multilevel Models (a.k.a. Hierarchical Models)**](/pages/11_multilevel_models/). A multilevel model
+# in [12. **Multilevel Models (a.k.a. Hierarchical Models)**](/pages/12_multilevel_models/). A multilevel model
 # has its own funnel: the group-level intercepts `αⱼ` have a standard deviation `τ` which is also a parameter. Here was the
 # approach that we took, also known as Centered Parametrization (CP):
 
@@ -378,7 +378,7 @@ DataFrame([
 # * **the data say a lot about each group**: the data pin down the `αⱼ`s for all the values of `τ` that are plausible, so the sampler rarely visits the narrow part of the funnel. Use the CP. This is our `cheese` case. We have only 8 ratings for each rater,
 #   but that is enough to know the average of a rater with a standard error of around 1.6 points ($\sigma / \sqrt{8}$, with $\sigma$ around 4.6), and the raters are much more different than that (`τ` is around 5.6).
 # * **the data say little about each group**, because there are few or noisy observations, or because the groups are very similar (`τ` close to zero): the `αⱼ`s depend mostly on the prior, which is a funnel. Use the NCP.
-#   This is closer to what happens with the slopes of the same raters in [11. **Multilevel Models (a.k.a. Hierarchical Models)**](/pages/11_multilevel_models/), since each rater has only 2 ratings of each cheese. That is why I used the NCP for them:
+#   This is closer to what happens with the slopes of the same raters in [12. **Multilevel Models (a.k.a. Hierarchical Models)**](/pages/12_multilevel_models/), since each rater has only 2 ratings of each cheese. That is why I used the NCP for them:
 #   when I tried the CP in the slopes, I got around 20 divergent transitions.
 
 # When in doubt try both, and compare divergences and effective sample sizes as we did here. Now you know how to apply both parametrizations in Turing.

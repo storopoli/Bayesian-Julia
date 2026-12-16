@@ -69,23 +69,28 @@ const SECTIONS = [
                 title="Robust Bayesian Regression",
                 summary="Outliers and the Student-t likelihood. Example: occupational prestige.",
             ),
+            (
+                slug="11_model_comparison",
+                title="Model Comparison",
+                summary="Predictive accuracy, cross-validation and PSIS-LOO. Example: four models for the roaches.",
+            ),
         ],
     ),
     (
         title="Advanced topics",
         chapters=[
             (
-                slug="11_multilevel_models",
+                slug="12_multilevel_models",
                 title="Multilevel Models",
                 summary="Hierarchical models with group-level intercepts and slopes. Example: cheese ratings.",
             ),
             (
-                slug="12_Turing_tricks",
+                slug="13_Turing_tricks",
                 title="Computational Tricks with Turing",
                 summary="QR decomposition and non-centered parametrization.",
             ),
             (
-                slug="13_epi_models",
+                slug="14_epi_models",
                 title="Bayesian Epidemiological Models",
                 summary="Ordinary differential equations inside a Turing model. Example: COVID-19 in Brazil.",
             ),
