@@ -23,7 +23,7 @@ Add here files or directories that should be ignored by Franklin, otherwise
 these files might be copied and, if markdown, processed by Franklin which
 you might not want. Indicate directories by ending the name with a `/`.
 -->
-@def ignore = ["node_modules/", "franklin", "franklin.pub", "datasets/"]
+@def ignore = ["franklin", "franklin.pub", "datasets/"]
 
 <!--
 Global latex commands to use throughout the pages.

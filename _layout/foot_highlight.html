@@ -1,4 +1,4 @@
-<!-- Only `serve` runs these. `optimize` prerenders the code and drops the scripts that name
-     highlight.pack.js or the old initHighlightingOnLoad, so keep both names and one line each. -->
+<!-- The code is highlighted in the browser. The site is built with `optimize(; prerender=false)`,
+     so Node.js is not needed. -->
 <script src="/libs/highlight/highlight.pack.js"></script>
 <script>/* initHighlightingOnLoad */ hljs.highlightAll()</script>
