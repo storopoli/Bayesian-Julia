@@ -13,7 +13,7 @@ Bayesian for Everyone!
 </div>
 
 Welcome to the repository of tutorials on how to do **Bayesian Statistics** using [**Julia**](https://www.julialang.org) and [**Turing**](https://turinglang.org/).
-Tutorials are available at [storopoli.github.io/Bayesian-Julia](https://storopoli.github.io/Bayesian-Julia).
+Tutorials are available at [bayesian.storopoli.com](https://bayesian.storopoli.com).
 
 **Bayesian statistics** is an approach to inferential statistics based on Bayes' theorem,
 where available knowledge about parameters in a statistical model is updated with the information in observed data.
@@ -99,19 +99,19 @@ The first build runs every tutorial, so it takes a while.
 
 ## Tutorials
 
-1. [**Why Julia?**](https://storopoli.github.io/Bayesian-Julia/pages/01_why_Julia/)
-2. [**What is Bayesian Statistics?**](https://storopoli.github.io/Bayesian-Julia/pages/02_bayes_stats/)
-3. [**Common Probability Distributions**](https://storopoli.github.io/Bayesian-Julia/pages/03_prob_dist/)
-4. [**How to use Turing**](https://storopoli.github.io/Bayesian-Julia/pages/04_Turing/)
-5. [**Markov Chain Monte Carlo (MCMC)**](https://storopoli.github.io/Bayesian-Julia/pages/05_MCMC/)
-6. [**Bayesian Linear Regression**](https://storopoli.github.io/Bayesian-Julia/pages/06_linear_reg/)
-7. [**Bayesian Logistic Regression**](https://storopoli.github.io/Bayesian-Julia/pages/07_logistic_reg/)
-8. [**Bayesian Ordinal Regression**](https://storopoli.github.io/Bayesian-Julia/pages/08_ordinal_reg/)
-9. [**Bayesian Regression with Count Data**](https://storopoli.github.io/Bayesian-Julia/pages/09_count_reg/)
-10. [**Robust Bayesian Regression**](https://storopoli.github.io/Bayesian-Julia/pages/10_robust_reg/)
-11. [**Multilevel Models (a.k.a. Hierarchical Models)**](https://storopoli.github.io/Bayesian-Julia/pages/11_multilevel_models/)
-12. [**Computational Tricks with Turing (Non-Centered Parametrization and QR Decomposition)**](https://storopoli.github.io/Bayesian-Julia/pages/12_Turing_tricks/)
-13. [**Epidemiological Models using ODE Solvers in Turing**](https://storopoli.github.io/Bayesian-Julia/pages/13_epi_models/)
+1. [**Why Julia?**](https://bayesian.storopoli.com/pages/01_why_Julia/)
+2. [**What is Bayesian Statistics?**](https://bayesian.storopoli.com/pages/02_bayes_stats/)
+3. [**Common Probability Distributions**](https://bayesian.storopoli.com/pages/03_prob_dist/)
+4. [**How to use Turing**](https://bayesian.storopoli.com/pages/04_Turing/)
+5. [**Markov Chain Monte Carlo (MCMC)**](https://bayesian.storopoli.com/pages/05_MCMC/)
+6. [**Bayesian Linear Regression**](https://bayesian.storopoli.com/pages/06_linear_reg/)
+7. [**Bayesian Logistic Regression**](https://bayesian.storopoli.com/pages/07_logistic_reg/)
+8. [**Bayesian Ordinal Regression**](https://bayesian.storopoli.com/pages/08_ordinal_reg/)
+9. [**Bayesian Regression with Count Data**](https://bayesian.storopoli.com/pages/09_count_reg/)
+10. [**Robust Bayesian Regression**](https://bayesian.storopoli.com/pages/10_robust_reg/)
+11. [**Multilevel Models (a.k.a. Hierarchical Models)**](https://bayesian.storopoli.com/pages/11_multilevel_models/)
+12. [**Computational Tricks with Turing (Non-Centered Parametrization and QR Decomposition)**](https://bayesian.storopoli.com/pages/12_Turing_tricks/)
+13. [**Epidemiological Models using ODE Solvers in Turing**](https://bayesian.storopoli.com/pages/13_epi_models/)
 
 ## Datasets
 
@@ -154,14 +154,14 @@ You can find it at [`storopoli/Bayesian-Statistics`](https://github.com/storopol
 
 To cite these tutorials, please use:
 
-    Storopoli (2021). Bayesian Statistics with Julia and Turing. https://storopoli.github.io/Bayesian-Julia.
+    Storopoli (2021). Bayesian Statistics with Julia and Turing. https://bayesian.storopoli.com.
 
 Or in BibTeX format (LaTeX):
 
     @misc{storopoli2021bayesianjulia,
       author = {Storopoli, Jose},
       title = {Bayesian Statistics with Julia and Turing},
-      url = {https://storopoli.github.io/Bayesian-Julia},
+      url = {https://bayesian.storopoli.com},
       year = {2021}
     }
 
