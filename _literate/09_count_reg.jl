@@ -525,6 +525,9 @@ max_negbin = vec(maximum(rep_negbin[@varname(y), stack = true]; dims=3))
 # So the model exaggerates the most extreme infestations. If those were the focus of our research, we should
 # keep improving the model.
 
+# Here we have chosen between the two models by eye. In [11. **Model Comparison**](/pages/11_model_comparison/) we will come back to
+# them and put a number on how much better the negative binomial predicts.
+
 # ## References
 
 # Gelman, A., & Hill, J. (2007). Data analysis using regression and multilevel/hierarchical models. Cambridge university press.
