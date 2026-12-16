@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - master
+      - revamp-2026
   workflow_dispatch:
 
 concurrency:
@@ -28,12 +29,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Install Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: "lts/*"
-      # Franklin prerenders code highlighting with highlight.js.
-      - run: npm install highlight.js
+          # Full history: each page's "Last modified" date is read from git.
+          fetch-depth: 0
       - name: Install Julia
         uses: julia-actions/setup-julia@v3
         with:
@@ -42,13 +39,24 @@ jobs:
       # Instantiate the environment, then build the site.
       # `fail_on_warning=true` makes a tutorial code block that errors fail the
       # build instead of publishing the error message as its output.
+      # `prerender=false`: the maths and the code highlighting are rendered in the
+      # browser by the vendored KaTeX and highlight.js, so Node.js is not needed.
       - name: Build site
         run: |
           julia --color=yes --project=. -e '
             using Pkg; Pkg.instantiate()
             using Franklin
-            optimize(; fail_on_warning=true)
-            verify_links()'
+            optimize(; prerender=false, minify=false, fail_on_warning=true)'
+      # Internal links start with the prepath `/Bayesian-Julia/`, which is not a
+      # folder of `__site`; the symbolic link lets `verify_links` follow them.
+      # External sites often refuse automated requests, so only a broken internal
+      # link fails the build.
+      - name: Verify links
+        run: |
+          ln -s . __site/Bayesian-Julia
+          julia --color=yes --project=. -e 'using Franklin; verify_links()' | tee links.log
+          rm __site/Bayesian-Julia
+          ! grep -q "internal link issue" links.log
       - name: Make Franklin preview available
         if: ${{ github.event_name == 'pull_request' }}
         uses: actions/upload-artifact@v7
