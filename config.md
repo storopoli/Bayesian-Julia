@@ -5,15 +5,13 @@ The list of chapters is in `utils.jl`.
 -->
 @def website_title = "Bayesian Statistics with Julia and Turing"
 @def website_descr = "Bayesian Statistics Tutorials for Social Scientists and PhD Candidates"
-@def website_url   = "https://storopoli.github.io/Bayesian-Julia/"
+@def website_url   = "https://bayesian.storopoli.com/"
 
 @def author = "Jose Storopoli"
 
 <!-- Heading levels in the "On this page" panel. -->
 @def mintoclevel = 2
 @def maxtoclevel = 3
-
-@def prepath = "Bayesian-Julia"
 
 @def content_tag = "article"
 @def generate_tags = false
