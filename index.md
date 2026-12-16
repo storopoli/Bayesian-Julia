@@ -52,7 +52,7 @@ Models specified using Turing are easy to read and write — models work the way
 
 ## Author
 
-José Eduardo Storopoli, PhD - [*Lattes* CV](http://lattes.cnpq.br/2281909649311607) - [ORCID](https://orcid.org/0000-0002-0559-5176) - [GitHub](https://github.com/storopoli)
+José Eduardo Storopoli, PhD - [*Lattes* CV](http://lattes.cnpq.br/2281909649311607) - [ORCID](https://orcid.org/0000-0002-0559-5176) - [GitHub](https://github.com/storopoli) - <https://storopoli.com>
 
 ## How to use the content?
 
