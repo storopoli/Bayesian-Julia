@@ -5,7 +5,7 @@
 # Bayesian Statistics with Julia and Turing
 
 @@lead
-Welcome to the repository of tutorials on how to do **Bayesian Statistics** using [**Julia**](https://www.julialang.org) and [**Turing**](http://turing.ml/).
+Welcome to the repository of tutorials on how to do **Bayesian Statistics** using [**Julia**](https://www.julialang.org) and [**Turing**](https://turinglang.org/).
 @@
 
 {{insert hero.html}}
@@ -40,14 +40,14 @@ I won't cover Julia basics and any sort of data manipulation using Julia in the 
 instead please take a look into the following resources which covers most of the introduction to Julia and how to work with tabular data in Julia:
 
 * [**Julia Documentation**](https://docs.julialang.org/): Julia documentation is a very friendly and well-written resource that explains the basic design and functionality of the language.
-* [**Julia Data Science**](https://juliadatascience.io): open source and open access book on how to do Data Science using Julia.
+* [**Julia Data Science**](https://juliadatascience.github.io/JuliaDataScience/): open source and open access book on how to do Data Science using Julia.
 * [**Thinking Julia**](https://benlauwens.github.io/ThinkJulia.jl/latest/book.html): introductory beginner-friendly book that explains the main concepts and functionality behind the Julia language.
 * [**Julia High Performance**](https://www.amazon.com/Julia-High-Performance-Avik-Sengupta/dp/178829811X): book by two of the creators of the Julia Language ([Avik Sengupta](https://www.linkedin.com/in/aviks) and [Alan Edelman](http://www-math.mit.edu/~edelman/)), it covers how to make Julia even faster with some principles and tricks of the trade.
 * [**An Introduction DataFrames**](https://github.com/bkamins/Julia-DataFrames-Tutorial): the package [`DataFrames.jl`](https://dataframes.juliadata.org/stable/) provides a set of tools for working with tabular data in Julia. Its design and functionality are similar to those of `pandas` (in Python) and `data.frame`, `data.table` and `dplyr` (in R), making it a great general purpose data science tool, especially for those coming to Julia from R or Python. This is a collection of notebooks that introduces `DataFrames.jl` made by one of its core contributors [Bogumił Kamiński](https://github.com/bkamins).
 
 ## Turing
 
-[**Turing**](http://turing.ml/) is an ecosystem of Julia packages for Bayesian Inference using [probabilistic programming](https://en.wikipedia.org/wiki/Probabilistic_programming).
+[**Turing**](https://turinglang.org/) is an ecosystem of Julia packages for Bayesian Inference using [probabilistic programming](https://en.wikipedia.org/wiki/Probabilistic_programming).
 Models specified using Turing are easy to read and write — models work the way you write them. Like everything in Julia, Turing is [fast](https://arxiv.org/abs/2002.02702).
 
 ## Author
@@ -57,7 +57,7 @@ José Eduardo Storopoli, PhD - [*Lattes* CV](http://lattes.cnpq.br/2281909649311
 ## How to use the content?
 
 The content is licensed under a very permissive Creative Commons license (CC BY-SA).
-You are mostly welcome to contribute with [issues](https://www.github.com/storopoli/Bayesian-Julia/issues) and [pull requests](https://github.com/storopoli/Bayesian-Julia/pulls).
+You are mostly welcome to contribute with [issues](https://github.com/storopoli/Bayesian-Julia/issues) and [pull requests](https://github.com/storopoli/Bayesian-Julia/pulls).
 My hope is to have **more people into Bayesian statistics**. The content is aimed towards social scientists and PhD candidates in social sciences.
 I chose to provide an **intuitive approach** rather than focusing on rigorous mathematical formulations.
 I've made it to be how I would have liked to be introduced to Bayesian statistics.
@@ -80,7 +80,7 @@ Pkg.instantiate()
 - `kidiq` (linear regression): data from a survey of adult American women and their children
    (a subsample from the National Longitudinal Survey of Youth).
    Source: Gelman and Hill (2007).
-- `wells` (logistic regression): a survey of 3200 residents in a small area of Bangladesh suffering
+- `wells` (logistic regression): a survey of 3,020 households in a small area of Bangladesh suffering
    from arsenic contamination of groundwater.
    Respondents with elevated arsenic levels in their wells had been encouraged to switch their water source
    to a safe public or private well in the nearby area
@@ -91,11 +91,14 @@ Pkg.instantiate()
    Source: Breslow and Day (1980).
 - `roaches` (Poisson regression): data on the efficacy of a pest management system at reducing the number of roaches in urban apartments.
    Source: Gelman and Hill (2007).
-- `duncan` (robust regression): data from occupation's prestige filled with outliers.
+- `duncan` (robust regression): data on the prestige of 45 occupations, with some well-known outliers.
    Source: Duncan (1961).
 - `cheese` (hierarchical models): data from cheese ratings.
    A group of 10 rural and 10 urban raters rated 4 types of different cheeses (A, B, C and D) in two samples.
-   Source: Boatwright, McCulloch and Rossi (1999).
+   Source: Oehlert (2010).
+- `covid_br` (epidemiological models): new confirmed COVID-19 cases per day in Brazil from April to December 2020,
+   with the 2019 population estimate. It is the sum of the 27 states in the `caso_full` dataset.
+   Source: [Brasil.IO](https://brasil.io/dataset/covid19/caso_full/).
 
 
 ## What about other Turing tutorials?
@@ -103,9 +106,9 @@ Pkg.instantiate()
 Despite not being the only Turing tutorial that exists, this tutorial aims to introduce Bayesian inference along with how to use Julia and Turing.
 Here is a (not complete) list of other Turing tutorials:
 
-1. [**Official Turing Tutorials**](https://turing.ml/dev/tutorials/): tutorials on how to implement common models in Turing
+1. [**Official Turing Tutorials**](https://turinglang.org/docs/tutorials/): tutorials on how to implement common models in Turing
 2. [**Statistical Rethinking - Turing Models**](https://statisticalrethinkingjulia.github.io/TuringModels.jl/): Julia versions of the Bayesian models described in *Statistical Rethinking* Edition 1 (McElreath, 2016) and Edition 2 (McElreath, 2020)
-3. [**Håkan Kjellerstrand Turing Tutorials**](http://hakank.org/julia/turing/): a collection of Julia Turing models
+3. [**Håkan Kjellerstrand Turing Tutorials**](https://github.com/hakank/hakank/tree/master/julia/turing): a collection of Julia Turing models
 
 I also have a free and open source graduate course on Bayesian Statistics with Turing and Stan code.
 You can find it at [`storopoli/Bayesian-Statistics`](https://github.com/storopoli/Bayesian-Statistics).
@@ -150,7 +153,7 @@ The references are divided in **books**, **papers**, **software**, and **dataset
 
 * van de Schoot, R., Depaoli, S., King, R., Kramer, B., Märtens, K., Tadesse, M. G., Vannucci, M., Gelman, A., Veen, D., Willemsen, J., & Yau, C. (2021). Bayesian statistics and modelling. *Nature Reviews Methods Primers*, *1*(1, 1), 1–26. <https://doi.org/10.1038/s43586-020-00001-2>
 * Gabry, J., Simpson, D., Vehtari, A., Betancourt, M., & Gelman, A. (2019). Visualization in Bayesian workflow. *Journal of the Royal Statistical Society: Series A (Statistics in Society)*, *182*(2), 389–402. <https://doi.org/10.1111/rssa.12378>
-* Gelman, A., Vehtari, A., Simpson, D., Margossian, C. C., Carpenter, B., Yao, Y., Kennedy, L., Gabry, J., Bürkner, P.-C., & Modr’ak, M. (2020, November 3). *Bayesian Workflow*. <http://arxiv.org/abs/2011.01808>
+* Gelman, A., Vehtari, A., Simpson, D., Margossian, C. C., Carpenter, B., Yao, Y., Kennedy, L., Gabry, J., Bürkner, P.-C., & Modr’ak, M. (2020, November 3). *Bayesian Workflow*. <https://arxiv.org/abs/2011.01808>
 * Benjamin, D. J., Berger, J. O., Johannesson, M., Nosek, B. A., Wagenmakers, E.-J., Berk, R., Bollen, K. A., Brembs, B., Brown, L., Camerer, C., Cesarini, D., Chambers, C. D., Clyde, M., Cook, T. D., De Boeck, P., Dienes, Z., Dreber, A., Easwaran, K., Efferson, C., … Johnson, V. E. (2018). Redefine statistical significance. *Nature Human Behaviour*, *2*(1), 6–10. <https://doi.org/10.1038/s41562-017-0189-z>
 * McShane, B. B., Gal, D., Gelman, A., Robert, C., & Tackett, J. L. (2019). Abandon Statistical Significance. *American Statistician*, *73*, 235–245. <https://doi.org/10.1080/00031305.2018.1527253>
 * Amrhein, V., Greenland, S., & McShane, B. (2019). Scientists rise up against statistical significance. *Nature*, *567*(7748), 305–307. <https://doi.org/10.1038/d41586-019-00857-9>
@@ -160,23 +163,23 @@ The references are divided in **books**, **papers**, **software**, and **dataset
 
 * Bezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to numerical computing. SIAM Review, 59(1), 65–98.
 * Ge, H., Xu, K., & Ghahramani, Z. (2018). Turing: A Language for Flexible Probabilistic Inference. International Conference on Artificial Intelligence and Statistics, 1682–1690. http://proceedings.mlr.press/v84/ge18b.html
-* Tarek, M., Xu, K., Trapp, M., Ge, H., & Ghahramani, Z. (2020). DynamicPPL: Stan-like Speed for Dynamic Probabilistic Models. ArXiv:2002.02702 [Cs, Stat]. http://arxiv.org/abs/2002.02702
+* Tarek, M., Xu, K., Trapp, M., Ge, H., & Ghahramani, Z. (2020). DynamicPPL: Stan-like Speed for Dynamic Probabilistic Models. ArXiv:2002.02702 [Cs, Stat]. https://arxiv.org/abs/2002.02702
 * Xu, K., Ge, H., Tebbutt, W., Tarek, M., Trapp, M., & Ghahramani, Z. (2020). AdvancedHMC.jl: A robust, modular and efficient implementation of advanced HMC algorithms. Symposium on Advances in Approximate Bayesian Inference, 1–10. http://proceedings.mlr.press/v118/xu20a.html
-* Revels, J., Lubin, M., & Papamarkou, T. (2016). Forward-Mode Automatic Differentiation in Julia. ArXiv:1607.07892 [Cs]. http://arxiv.org/abs/1607.07892
+* Revels, J., Lubin, M., & Papamarkou, T. (2016). Forward-Mode Automatic Differentiation in Julia. ArXiv:1607.07892 [Cs]. https://arxiv.org/abs/1607.07892
 
 ### Datasets
 
--   Boatwright, P., McCulloch, R., & Rossi, P. (1999). Account-level modeling for trade promotion: An application of a constrained parameter hierarchical model. _Journal of the American Statistical Association_, 94(448), 1063–1073.
 -   Breslow, N. E. & Day, N. E. (1980). **Statistical Methods in Cancer Research. Volume 1: The Analysis of Case-Control Studies**. IARC Lyon / Oxford University Press.
 -   Duncan, O. D. (1961). A socioeconomic index for all occupations. Class: Critical Concepts, 1, 388–426.
 -   Gelman, A., & Hill, J. (2007). **Data analysis using regression and
     multilevel/hierarchical models**. Cambridge university press.
+-   Oehlert, G. W. (2010). **A First Course in Design and Analysis of Experiments**. <http://users.stat.umn.edu/~gary/Book.html>
 
 @@
 
 ## License
 
-This content is licensed under [Creative Commons Attribution-ShareAlike 4.0 International](http://creativecommons.org/licenses/by-sa/4.0/).
+This content is licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Environment
 
