@@ -135,6 +135,16 @@ The first build runs every tutorial, so it takes a while.
 - `cheese` (hierarchical models): data from cheese ratings.
    A group of 10 rural and 10 urban raters rated 4 types of different cheeses (A, B, C and D) in two samples.
    Source: Oehlert (2010).
+- `faithful` (latent variables, finite mixtures): the duration of 272 eruptions of the Old Faithful geyser in Yellowstone National Park
+   and the waiting time until the next eruption, both in minutes.
+   Source: Härdle (1991); it is the `faithful` data of R's `datasets` package.
+- `oxen` (latent variables, discrete missing data): simulated data of 51 children who drink tea when they have stabled their ox,
+   where some children without an ox drink tea anyway.
+   `s` tells whether a child has an ox and `s_obs` is the same variable with 21 of its values missing.
+   Source: simulated as in McElreath (2018).
+- `coal` (latent variables, change points): the number of coal-mining disasters (explosions with 10 or more deaths)
+   in the United Kingdom in each year from 1851 to 1962.
+   Source: Jarrett (1979).
 - `covid_br` (epidemiological models): new confirmed COVID-19 cases per day in Brazil from April to December 2020,
    with the 2019 population estimate. It is the sum of the 27 states in the `caso_full` dataset.
    Source: [Brasil.IO](https://brasil.io/dataset/covid19/caso_full/).
