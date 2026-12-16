@@ -1,15 +1,20 @@
-@def title = "Bayesian Statistics using Julia and Turing"
-@def tags = ["syntax", "code"]
+@def title = "Bayesian Statistics with Julia and Turing"
 @def showall = false
 @def hascode = true
 
-# Bayesian Statistics using Julia and Turing
+# Bayesian Statistics with Julia and Turing
 
-![Bayesian for Everyone](images/bayes-meme.jpg)
-\center{*Bayesian for Everyone*} \\
-
+@@lead
 Welcome to the repository of tutorials on how to do **Bayesian Statistics** using [**Julia**](https://www.julialang.org) and [**Turing**](http://turing.ml/).
-Tutorials are available at [storopoli.github.io/Bayesian-Julia](https://storopoli.github.io/Bayesian-Julia).
+@@
+
+{{insert hero.html}}
+
+## Tutorials
+
+{{chapter_cards}}
+
+## Bayesian Statistics
 
 **Bayesian statistics** is an approach to inferential statistics based on Bayes' theorem,
 where available knowledge about parameters in a statistical model is updated with the information in observed data.
@@ -22,7 +27,9 @@ Mostly notorious is null-hypothesis significance testing (NHST) based on *p*-val
 Bayesian statistics **incorporate uncertainty** (and prior knowledge) by allowing probability statements about parameters,
 and the process of parameter value inference is a direct result of the **Bayes' theorem**.
 
-\toc
+![Bayesian for Everyone](/images/bayes-meme.jpg)
+\center{*Bayesian for Everyone*}
+
 ## Julia
 
 [**Julia**](https://www.julialang.org) is a fast dynamic-typed language that just-in-time (JIT) compiles into native code using LLVM.
@@ -36,7 +43,7 @@ instead please take a look into the following resources which covers most of the
 * [**Julia Data Science**](https://juliadatascience.io): open source and open access book on how to do Data Science using Julia.
 * [**Thinking Julia**](https://benlauwens.github.io/ThinkJulia.jl/latest/book.html): introductory beginner-friendly book that explains the main concepts and functionality behind the Julia language.
 * [**Julia High Performance**](https://www.amazon.com/Julia-High-Performance-Avik-Sengupta/dp/178829811X): book by two of the creators of the Julia Language ([Avik Sengupta](https://www.linkedin.com/in/aviks) and [Alan Edelman](http://www-math.mit.edu/~edelman/)), it covers how to make Julia even faster with some principles and tricks of the trade.
-* [**An Introduction DataFrames**](https://github.com/bkamins/Julia-DataFrames-Tutorial): the package [`DataFrames.jl`](https://dataframes.juliadata.org/stable/) provides a set of tools for working with tabular data in Julia. Its design and functionality are similar to those of `pandas` (in Python) and `data.frame`, `data.table` and `dplyr` (in R), making it a great general purpose data science tool, especially for those coming to Julia from R or Python.This is a collection of notebooks that introduces `DataFrames.jl` made by one of its core contributors [Bogumił Kamiński](https://github.com/bkamins).
+* [**An Introduction DataFrames**](https://github.com/bkamins/Julia-DataFrames-Tutorial): the package [`DataFrames.jl`](https://dataframes.juliadata.org/stable/) provides a set of tools for working with tabular data in Julia. Its design and functionality are similar to those of `pandas` (in Python) and `data.frame`, `data.table` and `dplyr` (in R), making it a great general purpose data science tool, especially for those coming to Julia from R or Python. This is a collection of notebooks that introduces `DataFrames.jl` made by one of its core contributors [Bogumił Kamiński](https://github.com/bkamins).
 
 ## Turing
 
@@ -67,22 +74,6 @@ using Pkg
 Pkg.activate(".")
 Pkg.instantiate()
 ```
-
-## Tutorials
-
-1. [**Why Julia?**](/pages/01_why_Julia/)
-2. [**What is Bayesian Statistics?**](/pages/02_bayes_stats/)
-3. [**Common Probability Distributions**](/pages/03_prob_dist/)
-4. [**How to use Turing**](/pages/04_Turing/)
-5. [**Markov Chain Monte Carlo (MCMC)**](/pages/05_MCMC/)
-6. [**Bayesian Linear Regression**](/pages/06_linear_reg/)
-7. [**Bayesian Logistic Regression**](/pages/07_logistic_reg/)
-8. [**Bayesian Ordinal Regression**](/pages/08_ordinal_reg/)
-9. [**Bayesian Regression with Count Data**](/pages/09_count_reg/)
-10. [**Robust Bayesian Regression**](/pages/10_robust_reg/)
-11. [**Multilevel Models (a.k.a. Hierarchical Models)**](/pages/11_multilevel_models/)
-12. [**Computational Tricks with Turing (Non-Centered Parametrization and QR Decomposition)**](/pages/12_Turing_tricks/)
-13. [**Epidemiological Models using ODE Solvers in Turing**](/pages/13_epi_models/)
 
 ## Datasets
 
@@ -123,12 +114,15 @@ You can find it at [`storopoli/Bayesian-Statistics`](https://github.com/storopol
 
 To cite these tutorials, please use:
 
+@@citation
 ```plaintext
 Storopoli (2021). Bayesian Statistics with Julia and Turing. https://storopoli.github.io/Bayesian-Julia.
 ```
+@@
 
 Or in BibTeX format $\LaTeX$:
 
+@@citation
 ```plaintext
 @misc{storopoli2021bayesianjulia,
       author = {Storopoli, Jose},
@@ -137,9 +131,11 @@ Or in BibTeX format $\LaTeX$:
       year = {2021}
     }
 ```
+@@
 
 ## References
 
+@@references
 The references are divided in **books**, **papers**, **software**, and **datasets**.
 
 ### Books
@@ -175,6 +171,8 @@ The references are divided in **books**, **papers**, **software**, and **dataset
 -   Duncan, O. D. (1961). A socioeconomic index for all occupations. Class: Critical Concepts, 1, 388–426.
 -   Gelman, A., & Hill, J. (2007). **Data analysis using regression and
     multilevel/hierarchical models**. Cambridge university press.
+
+@@
 
 ## License
 

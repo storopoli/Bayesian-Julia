@@ -1,15 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{if hasmath}} {{insert head_katex.html }}     {{end}}
-  {{if hascode}} {{insert head_highlight.html }}   {{end}}
-  {{insert style.html}}
-  {{isdef title}} <title>{{fill title}}</title>  {{end}}
+  <title>{{page_title}}</title>
+  <meta name="description" content="{{page_description}}">
+  <meta name="author" content="{{fill author}}">
+  <link rel="canonical" href="{{canonical_url}}">
+  <meta property="og:type" content="{{ispage index.html}}website{{else}}article{{end}}">
+  <meta property="og:site_name" content="{{fill website_title}}">
+  <meta property="og:title" content="{{page_heading}}">
+  <meta property="og:description" content="{{page_description}}">
+  <meta property="og:url" content="{{canonical_url}}">
+  <meta property="og:image" content="{{fill website_url}}assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A prior and a likelihood combined into a posterior distribution">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Before the stylesheet, so that a stored theme never flashes the other one. */
+    document.documentElement.classList.add("js");
+    try {
+      var theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {{if hasmath}}{{insert head_katex.html}}{{end}}
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script src="/libs/site/site.js" defer></script>
 </head>
-<body>                      <!-- closed in foot.html -->
-{{insert pgwrap.html}}
-
-
-<!-- Content appended here (in class franklin-content) -->
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+{{insert header.html}}
+<div class="layout">
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Chapters" popover>
+    {{chapter_nav}}
+  </nav>
+  {{page_toc}}
+  <main id="content" tabindex="-1">
+    {{chapter_kicker}}
+<!-- The content and page_foot.html go here, in <article class="franklin-content">. foot.html closes <main>. -->

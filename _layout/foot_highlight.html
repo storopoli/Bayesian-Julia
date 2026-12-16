@@ -1,2 +1,4 @@
+<!-- Only `serve` runs these. `optimize` prerenders the code and drops the scripts that name
+     highlight.pack.js or the old initHighlightingOnLoad, so keep both names and one line each. -->
 <script src="/libs/highlight/highlight.pack.js"></script>
-<script>hljs.initHighlightingOnLoad();hljs.configure({tabReplace: '    '});</script>
+<script>/* initHighlightingOnLoad */ hljs.highlightAll()</script>
