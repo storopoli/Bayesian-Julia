@@ -1,10 +1,16 @@
 name: Build
+
 on:
   pull_request:
     branches:
       - main
       - master
+      - revamp-2026
   workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -12,55 +18,59 @@ jobs:
     permissions:
       # Required by julia-actions/cache.
       actions: write
-      # For the comment in the PRs saying that the PDF is ready.
+      contents: read
+      # For the comment in the PRs saying that the preview is ready.
       pull-requests: write
     env:
+      # The tutorials sample 4 chains with `MCMCThreads()`.
       JULIA_NUM_THREADS: "auto"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
-
-      - name: Install Node
-        uses: actions/setup-node@v4
-      - run: npm install highlight.js
-
+          # Full history: each page's "Last modified" date is read from git.
+          fetch-depth: 0
       - name: Install Julia
-        uses: julia-actions/setup-julia@v2
-      - uses: julia-actions/cache@v2
-
-      # NOTE
-      #   The steps below ensure that NodeJS and Franklin are loaded then it
-      #   installs highlight.js which is needed for the prerendering step
-      #   (code highlighting + katex prerendering).
-      #   Then the environment is activated and instantiated to install all
-      #   Julia packages which may be required to successfully build your site.
-      #   The last line should be `optimize()` though you may want to give it
-      #   specific arguments, see the documentation or ?optimize in the REPL.
-      - run: julia --color=yes -e '
-          using Pkg;
-          Pkg.activate("."); Pkg.instantiate();
-          using NodeJS; run(`$(npm_cmd()) install highlight.js`);
-          using Franklin;
-          optimize(); verify_links();' > build.log
-        env:
-          # Allows the use of unicode characters in Plots.jl
-          GKS_ENCODING: "utf8"
-          # Fixes 'GKS: can't connect to GKS socket application' errors
-          # and quality of output plots in GR back end.
-          GKSwstype: "100"
-
+        uses: julia-actions/setup-julia@v3
+        with:
+          version: "1"
+      - uses: julia-actions/cache@v3
+      # Instantiate the environment, then build the site.
+      # `prerender=false`: the maths and the code highlighting are rendered in the
+      # browser by the vendored KaTeX and highlight.js, so Node.js is not needed.
+      # When a tutorial code block errors, Franklin prints a warning, publishes the
+      # error message as the block's output and carries on, even with
+      # `fail_on_warning=true`. So the last line fails the build on any warning.
+      - name: Build site
+        shell: bash
+        run: |
+          julia --color=yes --project=. -e '
+            using Pkg; Pkg.instantiate()
+            using Franklin
+            optimize(; prerender=false, minify=false, fail_on_warning=true)' 2>&1 | tee "$RUNNER_TEMP/build.log"
+          ! grep -q "Franklin Warning" "$RUNNER_TEMP/build.log"
+      # Internal links start with the prepath `/Bayesian-Julia/`, which is not a
+      # folder of `__site`; the symbolic link lets `verify_links` follow them.
+      # External sites often refuse automated requests, so only a broken internal
+      # link fails the build.
+      - name: Verify links
+        shell: bash
+        run: |
+          ln -s . __site/Bayesian-Julia
+          julia --color=yes --project=. -e 'using Franklin; verify_links()' | tee "$RUNNER_TEMP/links.log"
+          rm __site/Bayesian-Julia
+          ! grep -q "internal link issue" "$RUNNER_TEMP/links.log"
       - name: Make Franklin preview available
         if: ${{ github.event_name == 'pull_request' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: preview
           path: ./__site
-
       - name: Create a comment to say that the artifact is ready
-        if: ${{ github.event_name == 'pull_request' }}
-        uses: peter-evans/create-or-update-comment@v4
+        # Pull requests from forks get a read-only token, so skip the comment there.
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        uses: peter-evans/create-or-update-comment@v5
         with:
           issue-number: ${{ github.event.number }}
           body: |

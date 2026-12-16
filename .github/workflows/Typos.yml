@@ -1,16 +1,22 @@
 name: Check Typos
+
 on:
   push:
     branches:
       - main
+      - master
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   run:
     name: SpellCheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: crate-ci/typos@master
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: crate-ci/typos@v1.53.0
