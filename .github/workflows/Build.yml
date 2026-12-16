@@ -1,4 +1,5 @@
 name: Build
+
 on:
   pull_request:
     branches:
@@ -6,61 +7,58 @@ on:
       - master
   workflow_dispatch:
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       # Required by julia-actions/cache.
       actions: write
-      # For the comment in the PRs saying that the PDF is ready.
+      contents: read
+      # For the comment in the PRs saying that the preview is ready.
       pull-requests: write
     env:
+      # The tutorials sample 4 chains with `MCMCThreads()`.
       JULIA_NUM_THREADS: "auto"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
-
       - name: Install Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+      # Franklin prerenders code highlighting with highlight.js.
       - run: npm install highlight.js
-
       - name: Install Julia
-        uses: julia-actions/setup-julia@v2
-      - uses: julia-actions/cache@v2
-
-      # NOTE
-      #   The steps below ensure that NodeJS and Franklin are loaded then it
-      #   installs highlight.js which is needed for the prerendering step
-      #   (code highlighting + katex prerendering).
-      #   Then the environment is activated and instantiated to install all
-      #   Julia packages which may be required to successfully build your site.
-      #   The last line should be `optimize()` though you may want to give it
-      #   specific arguments, see the documentation or ?optimize in the REPL.
-      - run: julia --color=yes -e '
-          using Pkg;
-          Pkg.activate("."); Pkg.instantiate();
-          using NodeJS; run(`$(npm_cmd()) install highlight.js`);
-          using Franklin;
-          optimize(); verify_links();' > build.log
-        env:
-          # Allows the use of unicode characters in Plots.jl
-          GKS_ENCODING: "utf8"
-          # Fixes 'GKS: can't connect to GKS socket application' errors
-          # and quality of output plots in GR back end.
-          GKSwstype: "100"
-
+        uses: julia-actions/setup-julia@v3
+        with:
+          version: "1"
+      - uses: julia-actions/cache@v3
+      # Instantiate the environment, then build the site.
+      # `fail_on_warning=true` makes a tutorial code block that errors fail the
+      # build instead of publishing the error message as its output.
+      - name: Build site
+        run: |
+          julia --color=yes --project=. -e '
+            using Pkg; Pkg.instantiate()
+            using Franklin
+            optimize(; fail_on_warning=true)
+            verify_links()'
       - name: Make Franklin preview available
         if: ${{ github.event_name == 'pull_request' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: preview
           path: ./__site
-
       - name: Create a comment to say that the artifact is ready
-        if: ${{ github.event_name == 'pull_request' }}
-        uses: peter-evans/create-or-update-comment@v4
+        # Pull requests from forks get a read-only token, so skip the comment there.
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        uses: peter-evans/create-or-update-comment@v5
         with:
           issue-number: ${{ github.event.number }}
           body: |

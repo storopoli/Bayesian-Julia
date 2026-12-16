@@ -3,31 +3,33 @@ name: pre-commit
 on:
   pull_request:
   push:
-    branches: 
+    branches:
       - main
       - master
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   pre-commit:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repo
-      uses: actions/checkout@v4
-
+      uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - name: Install Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3'
-
     - name: Install Julia
-      uses: julia-actions/setup-julia@v2
-
+      uses: julia-actions/setup-julia@v3
+      with:
+        version: "1"
     - name: Julia Cache
-      uses: julia-actions/cache@v2
-
+      uses: julia-actions/cache@v3
     - name: Install Julia Formatter
-      run: julia -e 'using Pkg; Pkg.add("JuliaFormatter");'
-
+      run: julia -e 'using Pkg; Pkg.add(name="JuliaFormatter", version="2");'
     - name: Pre Commit Checks
       uses: pre-commit/action@v3.0.1
