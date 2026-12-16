@@ -1,0 +1,765 @@
+/* Stylesheet of the whole site. Contents:
+   1. Theme  2. Base  3. Header  4. Layout and navigation  5. Article
+   6. Figures  7. Maths  8. Code  9. Tables, quotes, callouts, footnotes
+   10. Landing page  11. Footer  12. Print */
+
+/* 1. Theme ----------------------------------------------------------------------
+   Each colour is light-dark(light, dark). Without a stored choice the browser
+   picks by `prefers-color-scheme`; data-theme on <html> forces one of them.
+   Blue, green, purple and red are the colours of the Julia logo, adjusted until
+   they meet WCAG AA as text on every surface used here. */
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../assets/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../assets/fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../assets/fonts/source-serif-4-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../assets/fonts/source-serif-4-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F;
+}
+
+/* A subset of JuliaMono, see _assets/fonts/README.txt. */
+@font-face {
+  font-family: "Tutorial Mono";
+  font-display: swap;
+  src: url("../assets/fonts/tutorial-mono.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+
+  --background: light-dark(#ffffff, #14161d);
+  --surface: light-dark(#f4f5fa, #1d202a);
+  --surface-strong: light-dark(#e6e9f4, #2a2f3e);
+  --border: light-dark(#d9dde9, #323747);
+  --text: light-dark(#1c1f2e, #dcdfe9);
+  --muted: light-dark(#565c72, #a1a8bd);
+
+  --blue: light-dark(#2d4fc4, #9db2ff);
+  --green: light-dark(#23701a, #85cc73);
+  --purple: light-dark(#7d3fa0, #d3a5ea);
+  --red: light-dark(#b3302a, #f49a90);
+  --orange: light-dark(#8f4a00, #e5ad68);
+
+  --selection: light-dark(#cdd7ff, #34427c);
+
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif;
+  --mono: "Tutorial Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  --header-height: 3.5rem;
+  --column: 43rem;
+  --radius: 6px;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* 2. Base ----------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 1.25rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  counter-reset: equation;
+}
+
+::selection { background: var(--selection); }
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+main:focus { outline: none; }
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--background);
+}
+
+.skip-link:not(:focus) { transform: translateY(-200%); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--text);
+  font: 500 0.9375rem/1.2 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover { background: var(--surface-strong); }
+
+.button.primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--background);
+}
+
+.button.primary:hover { background: color-mix(in srgb, var(--blue) 85%, var(--text)); }
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg.solid { fill: currentColor; stroke: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .skip-link { transition: transform 0.15s; }
+}
+
+/* 3. Header --------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: var(--header-height);
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.brand {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font: 650 1.1875rem/1.3 var(--serif);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand span span { font-weight: 400; color: var(--muted); }
+.brand svg { display: none; }
+
+.site-header .button { border-color: transparent; }
+.icon-button { width: 2.5rem; padding: 0; }
+
+/* The theme button needs JavaScript, so it is not there without it. */
+html:not(.js) .theme-button { display: none; }
+
+.theme-button .sun { display: none; }
+:root[data-theme="dark"] .theme-button .sun { display: block; }
+:root[data-theme="dark"] .theme-button .moon { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-button .sun { display: block; }
+  :root:not([data-theme]) .theme-button .moon { display: none; }
+}
+
+/* 4. Layout and navigation --------------------------------------------------------
+   The chapter list and the "On this page" panel are popovers. Where they fit they
+   are shown as columns, elsewhere the buttons in the header open them. Popovers
+   need no JavaScript and close with Escape or a click outside. */
+
+.layout { --gutter: 1.25rem; }
+
+main, .site-footer {
+  width: 100%;
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+main { padding-block: 2rem 3rem; }
+
+.nav-title {
+  margin: 1.5rem 0 0.35rem;
+  padding-inline: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.chapter-nav ul, .page-toc ol { margin: 0; padding: 0; list-style: none; }
+
+.chapter-nav a, .page-toc a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.chapter-nav li a { display: grid; grid-template-columns: 1.35rem 1fr; gap: 0.5rem; }
+.chapter-nav .number { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.chapter-nav a:hover, .page-toc a:hover { background: var(--surface-strong); }
+
+.chapter-nav a[aria-current] {
+  background: var(--surface-strong);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.chapter-nav a[aria-current] .number { color: inherit; }
+
+.page-toc a { color: var(--muted); font-size: 0.875rem; }
+.page-toc ol ol a { padding-left: 1.5rem; }
+.page-toc a[aria-current] { color: var(--blue); font-weight: 600; }
+.page-toc .katex { font-size: 1em; }
+
+.chapter-nav[popover], .page-toc[popover] {
+  position: fixed;
+  inset: var(--header-height) auto 0 0;
+  width: min(21rem, 88vw);
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0.75rem 0.75rem 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text);
+}
+
+.page-toc[popover] {
+  inset: calc(var(--header-height) + 0.25rem) 0.5rem auto auto;
+  max-height: calc(100dvh - var(--header-height) - 1.5rem);
+  padding-bottom: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+}
+
+.page-toc .nav-title { margin-top: 0.5rem; }
+
+.chapter-nav::backdrop { background: rgb(10 12 20 / 0.45); }
+
+@media (max-width: 47.99rem) {
+  .site-header { padding: 0 0.5rem; }
+  .brand { display: flex; padding-inline: 0.25rem; }
+  .brand svg { display: block; color: var(--blue); }
+  .brand > span { width: 0; overflow: hidden; }
+  .github { display: none; }
+  .toc-button, .nav-button { padding-inline: 0.6rem; }
+}
+
+/* A browser without popovers shows the lists in place, above the text. */
+@supports not selector(:popover-open) {
+  .chapter-nav[popover], .page-toc[popover] { position: static; width: auto; border: 0; box-shadow: none; }
+  .nav-button, .toc-button { display: none; }
+}
+
+@media (min-width: 62rem) {
+  .nav-button { display: none; }
+
+  .layout {
+    --gutter: 1.75rem;
+    display: grid;
+    grid-template: "nav main" 1fr "nav footer" auto / 16rem minmax(0, 1fr);
+  }
+
+  main { grid-area: main; padding-block: 3rem 4rem; }
+  .site-footer { grid-area: footer; }
+
+  .chapter-nav[popover] {
+    grid-area: nav;
+    display: block;
+    position: sticky;
+    inset: var(--header-height) auto auto;
+    align-self: start;
+    width: auto;
+    height: calc(100dvh - var(--header-height));
+    background: var(--surface);
+  }
+}
+
+@media (min-width: 80rem) {
+  .toc-button { display: none; }
+  .layout { grid-template: "nav main toc" 1fr "nav footer toc" auto / 18rem minmax(0, 1fr) 16rem; }
+
+  .page-toc[popover] {
+    grid-area: toc;
+    display: block;
+    position: sticky;
+    inset: calc(var(--header-height) + 1.5rem) auto auto;
+    align-self: start;
+    width: auto;
+    max-height: calc(100dvh - var(--header-height) - 3rem);
+    padding: 0 1rem 0 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* 5. Article -------------------------------------------------------------------- */
+
+.franklin-content {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 48rem) {
+  .franklin-content { font-size: 1.1875rem; }
+}
+
+.franklin-content p, .franklin-content ul, .franklin-content ol { margin: 0 0 1.15em; }
+.franklin-content ul, .franklin-content ol { padding-left: 1.5em; }
+.franklin-content li { margin-bottom: 0.4em; }
+.franklin-content li > p { margin-bottom: 0.4em; }
+.franklin-content li > ul, .franklin-content li > ol { margin: 0.4em 0; }
+.franklin-content li::marker { color: var(--muted); }
+.franklin-content strong { font-weight: 650; }
+
+/* Franklin leaves an empty paragraph and a line break around every caption. */
+.franklin-content p:empty, .franklin-content > br { display: none; }
+
+.franklin-content h1, .franklin-content h2, .franklin-content h3,
+.franklin-content h4, .franklin-content h5 {
+  line-height: 1.2;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.franklin-content h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.franklin-content h2 { margin: 3.25rem 0 1rem; font-size: 1.75rem; letter-spacing: -0.01em; }
+.franklin-content h3 { margin: 2.5rem 0 0.75rem; font-size: 1.375rem; }
+.franklin-content h4 { margin: 2rem 0 0.6rem; font-size: 1.1875rem; }
+.franklin-content h5 { margin: 1.75rem 0 0.5rem; font-size: 1.0625rem; font-style: italic; }
+.franklin-content :is(h2 + h3, h3 + h4, h4 + h5) { margin-top: 1.25rem; }
+
+.header-anchor { color: inherit; text-decoration: none; }
+.header-anchor:hover { text-decoration: underline; text-decoration-color: var(--muted); }
+
+.kicker { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 4rem;
+  font-family: var(--sans);
+}
+
+.pager a {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.pager a:hover { border-color: var(--blue); background: var(--surface); }
+.pager .next { grid-column: 2; text-align: right; }
+.pager .label { display: block; margin-bottom: 0.2rem; color: var(--muted); font-size: 0.875rem; }
+.pager .title { color: var(--blue); font-size: 1rem; font-weight: 600; }
+
+@media (max-width: 34rem) {
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+}
+
+/* 6. Figures ----------------------------------------------------------------------
+   Plots and diagrams are drawn for a white page, so they keep one in both themes.
+   The generated plots live in .../output/, everything else is a photo or a diagram. */
+
+.franklin-content img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 24rem;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.franklin-content :is(img[src*="/output/"], img[src$=".svg"]) {
+  max-height: 40rem;
+  padding: 0.5rem;
+}
+
+.franklin-content p:has(> img:first-child) { margin: 2rem 0 0.75rem; }
+
+.text-center {
+  margin: 0 auto 2.25rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.text-center em { font-style: normal; }
+.text-center strong { color: var(--text); font-weight: 600; }
+
+.video a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+
+.video svg { flex: none; fill: currentColor; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); }
+.embed-container { margin: 2rem 0; border-radius: var(--radius); }
+
+/* 7. Maths ------------------------------------------------------------------------ */
+
+.katex { font-size: 1.08em; }
+
+/* The number stays put and only the equation scrolls. Franklin's \eqref counts every
+   display equation, so this counter has to do the same. */
+.katex-display {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  counter-increment: equation;
+}
+
+.katex-display > .katex { overflow: auto hidden; padding-block: 0.35rem; }
+
+.katex-display::after {
+  content: "(" counter(equation) ")";
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.nonumber .katex-display { counter-increment: none; }
+.nonumber .katex-display::after { content: none; }
+
+/* Set by site.js on inline maths that is wider than the column. */
+.katex.is-wide { display: block; overflow: auto hidden; padding-block: 0.35rem; }
+
+/* 8. Code -------------------------------------------------------------------------
+   Input sits on a filled surface. Output, which Franklin always marks as plaintext,
+   has no fill, a rule on its left and a label. */
+
+code { font-family: var(--mono); font-variant-ligatures: none; }
+
+:not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+}
+
+.franklin-content pre { position: relative; margin: 1.5rem 0; }
+
+.franklin-content pre > code {
+  display: block;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.franklin-content pre > code.plaintext {
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  border: 0;
+  border-left: 3px solid var(--border);
+  border-radius: 0;
+  background: none;
+  line-height: 1.45;
+}
+
+.franklin-content pre:has(> code.plaintext)::before {
+  content: "Output";
+  display: block;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+  font: 500 0.8125rem/1.6 var(--sans);
+}
+
+.franklin-content pre:has(> code:not(.plaintext)) + pre:has(> code.plaintext) { margin-top: -0.6rem; }
+
+/* Lines that long would run under the buttons, so the buttons get a row of their own. */
+.franklin-content pre > code.scrolls:has(+ .code-tools) { padding-top: 2.6rem; }
+
+.code-tools {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.5rem;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 0.8125rem/1 var(--sans);
+}
+
+.code-tools button {
+  min-height: 1.85rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.code-tools button:hover { background: var(--surface-strong); }
+
+.hljs-comment, .hljs-quote { color: var(--muted); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-type, .hljs-title.class_ { color: var(--purple); }
+.hljs-string, .hljs-regexp, .hljs-char.escape_ { color: var(--green); }
+.hljs-number, .hljs-literal, .hljs-symbol { color: var(--orange); }
+.hljs-built_in, .hljs-title, .hljs-section, .hljs-attr { color: var(--blue); }
+.hljs-meta, .hljs-template-variable { color: var(--red); }
+.hljs-subst, .hljs-params { color: inherit; }
+.hljs-metas, .hljs-metap, .hljs-meta.prompt_ { color: var(--green); font-weight: 600; }
+
+/* 9. Tables, quotes, callouts, footnotes ------------------------------------------ */
+
+.franklin-content table:not(.fndef) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.franklin-content table:not(.fndef) :is(th, td) {
+  min-width: 7.5rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+/* A column without an explicit alignment comes out as align="right", which is hard to
+   read in the tables of text that this site has. */
+.franklin-content table:not(.fndef) :is(th, td):not([align="center"]) { text-align: left; }
+.franklin-content table:not(.fndef) th { border-bottom: 2px solid var(--muted); font-weight: 600; }
+
+.franklin-content blockquote {
+  margin: 1.75rem 0;
+  padding: 0.2rem 0 0.2rem 1.4rem;
+  border-left: 3px solid var(--purple);
+  font-size: 1.05em;
+}
+
+.franklin-content blockquote > :last-child { margin-bottom: 0; }
+
+.note, .warning {
+  --accent: var(--blue);
+  margin: 1.75rem 0;
+  padding: 0.9rem 1.2rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--background));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 7%, var(--background));
+  font-size: 0.96em;
+}
+
+.warning { --accent: var(--red); }
+:is(.note, .warning) .title { margin-bottom: 0.25rem; color: var(--accent); font: 650 0.9375rem/1.5 var(--sans); }
+:is(.note, .warning) .content > :last-child { margin-bottom: 0; }
+:is(.note, .warning) :not(pre) > code { background: var(--background); }
+
+.franklin-content sup { font-size: 0.72em; line-height: 0; }
+.fnref, .fndef-backref a { font-family: var(--sans); text-decoration: none; }
+
+.franklin-content .fndef {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+.fndef td { padding: 0; vertical-align: top; }
+.fndef-backref { width: 2.25rem; }
+.franklin-content .fndef :is(p, ul, ol) { margin-bottom: 0.4em; }
+.fndef:target, .anchor:target + .katex-display { background: var(--selection); }
+
+/* 10. Landing page ---------------------------------------------------------------- */
+
+.lead { margin-bottom: 1.5rem; font-size: 1.2em; line-height: 1.5; }
+.lead strong { font-weight: inherit; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.bayes { margin: 2.5rem 0 0; }
+.bayes svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--muted); }
+
+.bayes path {
+  fill: color-mix(in srgb, var(--curve) 12%, transparent);
+  stroke: var(--curve);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.bayes .prior { --curve: var(--blue); }
+.bayes .likelihood { --curve: var(--green); }
+.bayes .posterior { --curve: var(--purple); }
+.bayes figcaption { margin-top: 0.75rem; color: var(--muted); font: 0.9375rem/1.45 var(--sans); }
+.bayes figcaption span { color: var(--curve); font-weight: 600; }
+
+.chapters h3 { margin: 2rem 0 0.25rem; }
+.franklin-content .chapters ul { padding: 0; list-style: none; }
+.franklin-content .chapters li { margin: 0; border-bottom: 1px solid var(--border); }
+
+.chapters a {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  column-gap: 0.75rem;
+  padding: 0.8rem 0.5rem;
+  color: var(--text);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.chapters a:hover { background: var(--surface); }
+.chapters a:hover .title { text-decoration: underline; }
+.chapters .number { color: var(--muted); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.chapters .title { color: var(--blue); font-weight: 600; }
+.chapters .summary { grid-column: 2; margin-top: 0.2rem; color: var(--muted); font: 0.9375rem/1.45 var(--sans); }
+
+.franklin-content .references ul { padding: 0; list-style: none; font-size: 0.97em; line-height: 1.5; }
+
+.franklin-content .references li {
+  margin-bottom: 0.75em;
+  padding-left: 1.75em;
+  text-indent: -1.75em;
+  overflow-wrap: anywhere;
+}
+
+/* The citation is text to copy, so it looks like input although it is plaintext. */
+.franklin-content .citation pre:has(> code)::before { content: none; }
+
+.franklin-content .citation pre > code.plaintext {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.franklin-content .citation pre:has(.code-tools) > code { padding-top: 2.6rem; }
+
+/* 11. Footer ---------------------------------------------------------------------- */
+
+.site-footer { padding-bottom: 3rem; color: var(--muted); font-size: 0.875rem; }
+.site-footer::before { content: ""; display: block; margin-bottom: 1.5rem; border-top: 1px solid var(--border); }
+.site-footer p { margin: 0 0 0.5rem; }
+.site-footer a { color: inherit; }
+.site-footer a:hover { color: var(--blue); }
+
+/* 12. Print ----------------------------------------------------------------------- */
+
+@media print {
+  :root, :root[data-theme] { color-scheme: light; }
+  .site-header, .chapter-nav[popover], .page-toc[popover], .pager, .code-tools, .skip-link { display: none; }
+  .layout { display: block; }
+  main { max-width: none; padding: 0; }
+  .franklin-content { font-size: 11pt; }
+  .franklin-content pre > code { white-space: pre-wrap; }
+}
