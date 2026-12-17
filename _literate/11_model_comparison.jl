@@ -322,7 +322,7 @@ Base.rand(rng::AbstractRNG, d::ZeroInflated) = rand(rng) < d.γ ? 0 : rand(rng, 
 Base.minimum(d::ZeroInflated) = 0
 Base.maximum(d::ZeroInflated) = maximum(d.count)
 
-# `log1p(-γ)` is $\log(1 - \gamma)$, and `logaddexp(a, b)` is $\log(e^a + e^b)$, both without losing precision. A quick sanity check: the
+# `log1p(-γ)` is $\log(1 - \gamma)$, and `logaddexp(a, b)` is $\log(e^a + e^b)$, both without losing precision. (Summing over the two kinds of zeros like this is called *marginalization*, and it is the subject of [15. **Latent Variables and Marginalization**](/pages/15_latent_variables/).) A quick sanity check: the
 # probabilities should sum to 1, and for $\gamma = 0.3$ and a Poisson with mean 5 the probability of zero should be $0.3 + 0.7 \cdot e^{-5} \approx 0.305$:
 
 toy = ZeroInflated(0.3, Poisson(5))
