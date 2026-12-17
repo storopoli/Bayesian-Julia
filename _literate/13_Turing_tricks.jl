@@ -383,6 +383,7 @@ DataFrame([
 
 # When in doubt try both, and compare divergences and effective sample sizes as we did here. Now you know how to apply both parametrizations in Turing.
 # And if a few divergent transitions remain, you can increase the target acceptance rate, *e.g.* `NUTS(0.95)`, for smaller and more careful steps.
+# We will need all of this in [14. **Sparse Regression**](/pages/14_sparse_regression/), where the priors have one funnel for each coefficient.
 
 # ## Changing the Automatic Differentiation Backend
 
