@@ -1,0 +1,68 @@
+name: Update Manifest
+
+# `Manifest.toml` pins the version of every package, so the site only moves to
+# new versions through the pull request that this workflow opens.
+on:
+  schedule:
+    # 05:00 UTC on the first day of each month.
+    - cron: '00 05 1 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-manifest
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      # To push the `update-manifest` branch.
+      contents: write
+      # To open the pull request.
+      pull-requests: write
+      # To start the checks on the branch.
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The minor version that `Manifest.toml` was resolved with.
+      - name: Install Julia
+        uses: julia-actions/setup-julia@v3
+        with:
+          version: "1.13"
+      # Only the manifest is needed here, so nothing is precompiled.
+      - name: Update the package versions
+        env:
+          JULIA_PKG_PRECOMPILE_AUTO: "0"
+        run: |
+          cp Manifest.toml "$RUNNER_TEMP/Manifest.old.toml"
+          julia --color=yes --project=. -e 'using Pkg; Pkg.update()'
+          julia --color=yes .github/scripts/manifest_changes.jl \
+            "$RUNNER_TEMP/Manifest.old.toml" Manifest.toml Project.toml > "$RUNNER_TEMP/body.md"
+      # Does nothing when the manifest did not change. When the pull request of
+      # an earlier month is still open, it is updated.
+      - name: Open or update the pull request
+        id: pr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: update-manifest
+          delete-branch: true
+          add-paths: Manifest.toml
+          author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          commit-message: "chore: update the package versions"
+          title: "chore: update the package versions"
+          body-path: ${{ runner.temp }}/body.md
+      # A pull request that a workflow opens does not trigger other workflows,
+      # so the three required checks are started by hand on its branch.
+      - name: Start the checks
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in Build.yml PreCommit.yml Typos.yml; do
+            gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref update-manifest
+          done
