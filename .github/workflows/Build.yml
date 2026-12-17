@@ -6,8 +6,6 @@ on:
       - main
       - master
       - revamp-2026
-  # The "Update Manifest" workflow starts this one on its branch: a pull request
-  # that a workflow opens does not trigger other workflows.
   workflow_dispatch:
 
 concurrency:
