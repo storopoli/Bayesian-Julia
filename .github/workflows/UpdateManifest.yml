@@ -22,8 +22,6 @@ jobs:
       contents: write
       # To open the pull request.
       pull-requests: write
-      # To start the checks on the branch.
-      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -45,8 +43,9 @@ jobs:
             "$RUNNER_TEMP/Manifest.old.toml" Manifest.toml Project.toml > "$RUNNER_TEMP/body.md"
       # Does nothing when the manifest did not change. When the pull request of
       # an earlier month is still open, it is updated.
+      # GitHub holds the checks of a pull request that a workflow opened until a
+      # maintainer approves them, with "Approve workflows to run" on its page.
       - name: Open or update the pull request
-        id: pr
         uses: peter-evans/create-pull-request@v8
         with:
           branch: update-manifest
@@ -56,13 +55,3 @@ jobs:
           commit-message: "chore: update the package versions"
           title: "chore: update the package versions"
           body-path: ${{ runner.temp }}/body.md
-      # A pull request that a workflow opens does not trigger other workflows,
-      # so the three required checks are started by hand on its branch.
-      - name: Start the checks
-        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for workflow in Build.yml PreCommit.yml Typos.yml; do
-            gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref update-manifest
-          done

@@ -25,6 +25,8 @@ function table(names)
 end
 
 println("Monthly update of `Manifest.toml` with `Pkg.update()`.\n")
+println("The checks wait for approval because a workflow opened this pull request:")
+println("click \"Approve workflows to run\" at the bottom of the page.\n")
 println("The numbers that the tutorials print can change with the package versions.")
 println("Before merging, read the site preview that the `build` check uploads,")
 println("and update the text where a number it quotes has moved.\n")
