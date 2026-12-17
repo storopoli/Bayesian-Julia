@@ -322,7 +322,7 @@ diagnostics(chain_horseshoe)
 # So the non-centered parametrization helps a lot, but it is not enough. Piironen & Vehtari (2017) point to the long tails of the half-Cauchies: the prior allows $\tau \lambda_k$ to be enormous, and the sampler has a hard time
 # in those regions. These divergences don't make the estimates useless, and we will see that they agree with those of the models that don't have any. But they are a warning that some part of the posterior was not explored, and I would not ignore it in a real analysis.
 
-# ## Horseshoe+
+# ## Horseshoe&plus;
 
 # If one half-Cauchy is good, what about two? The **horseshoe+** (Bhadra et al., 2017) was made for *ultra-sparse* problems, in which only a tiny fraction of the coefficients matters. It gives to each coefficient an additional half-Cauchy $\eta_k$:
 
