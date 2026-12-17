@@ -465,10 +465,6 @@
 # When I write the same bivariate formula in Julia, without creating a vector in every iteration, it takes 0.58ms.
 # Of course, a C++ expert could write something even faster. My point is how far you can get in Julia with code that looks like the math.
 
-# \note{In the 2021 version of this essay Julia also beat the C++ `BiNormal`, and it was almost 100x faster than the C++ `MvNormal`.
-# The likely explanation is that the C++ code was compiled without optimizations back then. When I do that today (`-O0`), `BiNormal` takes 11ms and `MvNormal` takes 344ms,
-# which is the same pattern as my timings from 2021 (17ms and 592ms). So, always check your compiler flags before you say that you beat C++.}
-
 # Despite being *blazing* fast, Julia also **codes very easily**.\
 # You can write and read code without much effort.
 
