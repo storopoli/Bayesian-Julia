@@ -62,17 +62,24 @@ jobs:
           key: julia-${{ runner.os }}-${{ hashFiles('Project.toml') }}-${{ hashFiles('Manifest.toml') }}
           restore-keys: |
             julia-${{ runner.os }}-${{ hashFiles('Project.toml') }}-
-      # Installs the versions in `Manifest.toml`. The last line drops the package
-      # versions that the restored depot holds and this manifest no longer uses,
-      # so that the cache does not grow.
+      # Installs the versions in `Manifest.toml`. `Pkg.gc()` then drops what the
+      # restored depot holds and this manifest no longer uses, so that the cache
+      # does not grow. It must only run when `instantiate` installed something:
+      # that is when Pkg writes down which artifacts are in use. When the depot
+      # is already complete, `instantiate` returns early without that record,
+      # and `Pkg.gc()` would delete every artifact.
       - name: Instantiate and precompile
         run: |
           lscpu | grep "Model name"
           julia --color=yes --project=. -e '
-            using Pkg, Dates
+            using Pkg
             Pkg.instantiate()
             Pkg.precompile()
-            Pkg.gc(; collect_delay=Day(0))'
+            if isfile(joinpath(first(DEPOT_PATH), "logs", "artifact_usage.toml"))
+                Pkg.gc()
+            else
+                println("The depot was already complete: nothing to clean up.")
+            end'
       # Saved only when the manifest had no depot yet, and before the site is
       # built, so that a failed build does not lose it.
       - name: Save Julia depot
