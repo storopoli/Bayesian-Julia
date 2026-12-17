@@ -406,8 +406,6 @@ loos.negbin
 # We have the `elpd` (rounded, around -900), its standard error and the effective number of parameters `p`, followed by a summary of the $\hat{k}$ values.
 # For the negative binomial `p` is around 6, not far from its 5 parameters.
 
-# By the way, if you find older material that uses `ParetoSmooth.jl`: its repository is now archived, and its `loo` and `loo_compare` became `loo` and `compare` in `PosteriorStats.jl`.
-
 # Is this number right? We can calculate the WAIC by hand with a few lines, straight from the formulas, and compare. The function
 # `pointwise_loglikelihoods()` gives us $\log P(y_i \mid \boldsymbol{\theta}^s)$ for every draw and every apartment, and it needs the same `factorize=true`:
 
