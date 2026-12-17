@@ -5,7 +5,7 @@ The list of chapters is in `utils.jl`.
 -->
 @def website_title = "Bayesian Statistics with Julia and Turing"
 @def website_descr = "Bayesian Statistics Tutorials for Social Scientists and PhD Candidates"
-@def website_url   = "https://bayesian.storopoli.com/"
+@def website_url   = "https://bayesian.guru/"
 
 @def author = "Jose Storopoli"
 

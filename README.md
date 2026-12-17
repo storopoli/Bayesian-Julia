@@ -13,7 +13,7 @@ Bayesian for Everyone!
 </div>
 
 Welcome to the repository of tutorials on how to do **Bayesian Statistics** using [**Julia**](https://www.julialang.org) and [**Turing**](https://turinglang.org/).
-Tutorials are available at [bayesian.storopoli.com](https://bayesian.storopoli.com).
+Tutorials are available at [bayesian.guru](https://bayesian.guru).
 
 **Bayesian statistics** is an approach to inferential statistics based on Bayes' theorem,
 where available knowledge about parameters in a statistical model is updated with the information in observed data.
@@ -101,22 +101,22 @@ The first build runs every tutorial, so it takes a while.
 
 ## Tutorials
 
-1. [**Why Julia?**](https://bayesian.storopoli.com/pages/01_why_Julia/)
-2. [**What is Bayesian Statistics?**](https://bayesian.storopoli.com/pages/02_bayes_stats/)
-3. [**Common Probability Distributions**](https://bayesian.storopoli.com/pages/03_prob_dist/)
-4. [**How to use Turing**](https://bayesian.storopoli.com/pages/04_Turing/)
-5. [**Markov Chain Monte Carlo (MCMC)**](https://bayesian.storopoli.com/pages/05_MCMC/)
-6. [**Bayesian Linear Regression**](https://bayesian.storopoli.com/pages/06_linear_reg/)
-7. [**Bayesian Logistic Regression**](https://bayesian.storopoli.com/pages/07_logistic_reg/)
-8. [**Bayesian Ordinal Regression**](https://bayesian.storopoli.com/pages/08_ordinal_reg/)
-9. [**Bayesian Regression with Count Data**](https://bayesian.storopoli.com/pages/09_count_reg/)
-10. [**Robust Bayesian Regression**](https://bayesian.storopoli.com/pages/10_robust_reg/)
-11. [**Model Comparison**](https://bayesian.storopoli.com/pages/11_model_comparison/)
-12. [**Multilevel Models (a.k.a. Hierarchical Models)**](https://bayesian.storopoli.com/pages/12_multilevel_models/)
-13. [**Computational Tricks with Turing (Non-Centered Parametrization and QR Decomposition)**](https://bayesian.storopoli.com/pages/13_Turing_tricks/)
-14. [**Sparse Regression**](https://bayesian.storopoli.com/pages/14_sparse_regression/)
-15. [**Latent Variables and Marginalization**](https://bayesian.storopoli.com/pages/15_latent_variables/)
-16. [**Epidemiological Models using ODE Solvers in Turing**](https://bayesian.storopoli.com/pages/16_epi_models/)
+1. [**Why Julia?**](https://bayesian.guru/pages/01_why_Julia/)
+2. [**What is Bayesian Statistics?**](https://bayesian.guru/pages/02_bayes_stats/)
+3. [**Common Probability Distributions**](https://bayesian.guru/pages/03_prob_dist/)
+4. [**How to use Turing**](https://bayesian.guru/pages/04_Turing/)
+5. [**Markov Chain Monte Carlo (MCMC)**](https://bayesian.guru/pages/05_MCMC/)
+6. [**Bayesian Linear Regression**](https://bayesian.guru/pages/06_linear_reg/)
+7. [**Bayesian Logistic Regression**](https://bayesian.guru/pages/07_logistic_reg/)
+8. [**Bayesian Ordinal Regression**](https://bayesian.guru/pages/08_ordinal_reg/)
+9. [**Bayesian Regression with Count Data**](https://bayesian.guru/pages/09_count_reg/)
+10. [**Robust Bayesian Regression**](https://bayesian.guru/pages/10_robust_reg/)
+11. [**Model Comparison**](https://bayesian.guru/pages/11_model_comparison/)
+12. [**Multilevel Models (a.k.a. Hierarchical Models)**](https://bayesian.guru/pages/12_multilevel_models/)
+13. [**Computational Tricks with Turing (Non-Centered Parametrization and QR Decomposition)**](https://bayesian.guru/pages/13_Turing_tricks/)
+14. [**Sparse Regression**](https://bayesian.guru/pages/14_sparse_regression/)
+15. [**Latent Variables and Marginalization**](https://bayesian.guru/pages/15_latent_variables/)
+16. [**Epidemiological Models using ODE Solvers in Turing**](https://bayesian.guru/pages/16_epi_models/)
 
 ## Datasets
 
@@ -169,14 +169,14 @@ You can find it at [`storopoli/Bayesian-Statistics`](https://github.com/storopol
 
 To cite these tutorials, please use:
 
-    Storopoli (2021). Bayesian Statistics with Julia and Turing. https://bayesian.storopoli.com.
+    Storopoli (2021). Bayesian Statistics with Julia and Turing. https://bayesian.guru.
 
 Or in BibTeX format (LaTeX):
 
     @misc{storopoli2021bayesianjulia,
       author = {Storopoli, Jose},
       title = {Bayesian Statistics with Julia and Turing},
-      url = {https://bayesian.storopoli.com},
+      url = {https://bayesian.guru},
       year = {2021}
     }
 
