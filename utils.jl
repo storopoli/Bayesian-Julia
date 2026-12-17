@@ -90,7 +90,12 @@ const SECTIONS = [
                 summary="QR decomposition and non-centered parametrization.",
             ),
             (
-                slug="14_epi_models",
+                slug="14_sparse_regression",
+                title="Sparse Regression",
+                summary="Many predictors, few that matter: the horseshoe family and the R2-D2 prior. Example: simulated data.",
+            ),
+            (
+                slug="15_epi_models",
                 title="Bayesian Epidemiological Models",
                 summary="Ordinary differential equations inside a Turing model. Example: COVID-19 in Brazil.",
             ),
