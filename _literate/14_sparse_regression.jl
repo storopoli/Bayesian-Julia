@@ -189,7 +189,7 @@ save(joinpath(@OUTPUT, "lasso_ridge.svg"), f); # hide
 
 # This is the right description of sparsity (Carvalho et al., 2009). The trouble is in the computation. NUTS follows gradients, and a $\lambda_k$ that jumps between 0 and 1 doesn't have one. Summing each $\lambda_k$ out on its own
 # doesn't help: what is left is a coefficient that is exactly zero with some probability, and that is no better for NUTS. To get rid of the zeros we would have to go through all the combinations of which coefficients are in and which are out, and with 50 predictors there are $2^{50} \approx 10^{15}$ of them.
-# There are samplers for discrete parameters, but NUTS is not one of them.
+# There are samplers for discrete parameters, but NUTS is not one of them. (We will come back to discrete parameters in [15. **Latent Variables and Marginalization**](/pages/15_latent_variables/).)
 
 # ## Shrinkage Priors
 

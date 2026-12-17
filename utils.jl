@@ -95,7 +95,12 @@ const SECTIONS = [
                 summary="Many predictors, few that matter: the horseshoe family and the R2-D2 prior. Example: simulated data.",
             ),
             (
-                slug="15_epi_models",
+                slug="15_latent_variables",
+                title="Latent Variables and Marginalization",
+                summary="Discrete variables that nobody observed, summed out of the model. Examples: Old Faithful, missing data and coal-mining disasters.",
+            ),
+            (
+                slug="16_epi_models",
                 title="Bayesian Epidemiological Models",
                 summary="Ordinary differential equations inside a Turing model. Example: COVID-19 in Brazil.",
             ),
