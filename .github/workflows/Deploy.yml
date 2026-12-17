@@ -111,7 +111,7 @@ jobs:
           ! grep -q "internal link issue" "$RUNNER_TEMP/links.log"
       # Franklin copies the `CNAME` file of the repository into the site.
       - name: Check the site names its domain
-        run: test "$(cat __site/CNAME)" = "bayesian.storopoli.com"
+        run: test "$(cat __site/CNAME)" = "bayesian.guru"
       # Lets the purge-cache job tell when GitHub Pages serves this build.
       - name: Stamp build with commit SHA
         run: printf '%s\n' "$GITHUB_SHA" > __site/build.txt
@@ -121,7 +121,7 @@ jobs:
           path: __site
 
   # GitHub Pages must have "GitHub Actions" as its source and
-  # `bayesian.storopoli.com` as its custom domain (Settings > Pages).
+  # `bayesian.guru` as its custom domain (Settings > Pages).
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -136,8 +136,9 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-  # Cloudflare keeps every file of this host at its edge, so each deploy has to
-  # clear it. Only this host is purged: the zone is shared with other sites.
+  # Cloudflare keeps every file of this site at its edge, so each deploy has to
+  # clear it. The `bayesian.guru` zone only serves this site (apex and www), so
+  # the whole zone cache is purged.
   purge-cache:
     name: Purge Cloudflare cache
     permissions: {}
@@ -146,7 +147,7 @@ jobs:
     needs: deploy
     timeout-minutes: 15
     env:
-      SITE_HOST: bayesian.storopoli.com
+      SITE_HOST: bayesian.guru
       PAGES_HOST: storopoli.github.io
       CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
     steps:
@@ -197,7 +198,7 @@ jobs:
             --request POST \
             --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
             --header "Content-Type: application/json" \
-            --data "{\"hosts\":[\"${SITE_HOST}\"]}" \
+            --data '{"purge_everything":true}' \
             --output "$body" \
             "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" || status=$?
 
@@ -206,4 +207,4 @@ jobs:
             jq '.errors' "$body" 2>/dev/null || cat "$body"
             exit 1
           fi
-          echo "Purged the Cloudflare cache for ${SITE_HOST}."
+          echo "Purged the Cloudflare cache for the ${SITE_HOST} zone."

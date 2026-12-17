@@ -112,7 +112,7 @@ jobs:
           ! grep -q "internal link issue" "$RUNNER_TEMP/links.log"
       # Franklin copies the `CNAME` file of the repository into the site.
       - name: Check the site names its domain
-        run: test "$(cat __site/CNAME)" = "bayesian.storopoli.com"
+        run: test "$(cat __site/CNAME)" = "bayesian.guru"
       - name: Make Franklin preview available
         uses: actions/upload-artifact@v7
         with:

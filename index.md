@@ -119,7 +119,7 @@ To cite these tutorials, please use:
 
 @@citation
 ```plaintext
-Storopoli (2021). Bayesian Statistics with Julia and Turing. https://bayesian.storopoli.com.
+Storopoli (2021). Bayesian Statistics with Julia and Turing. https://bayesian.guru.
 ```
 @@
 
@@ -130,7 +130,7 @@ Or in BibTeX format $\LaTeX$:
 @misc{storopoli2021bayesianjulia,
       author = {Storopoli, Jose},
       title = {Bayesian Statistics with Julia and Turing},
-      url = {https://bayesian.storopoli.com},
+      url = {https://bayesian.guru},
       year = {2021}
     }
 ```
