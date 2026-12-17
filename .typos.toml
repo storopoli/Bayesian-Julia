@@ -18,6 +18,7 @@ Yau = "Yau"
 
 [files]
 extend-exclude = [
+    "Manifest.toml",
     "datasets/*",
     "_assets/*",
     "_libs/*",

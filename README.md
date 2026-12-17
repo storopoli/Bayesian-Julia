@@ -76,7 +76,7 @@ I've made it to be how I would have liked to be introduced to Bayesian statistic
 
 To run the tutorials' code on your computer:
 
-1. Download and install [Julia](https://julialang.org/downloads/) (version 1.13 or newer).
+1. Download and install [Julia](https://julialang.org/downloads/) (version 1.13).
 2. Clone the repository from GitHub:
    `git clone https://github.com/storopoli/Bayesian-Julia.git`
 3. Access the directory: `cd Bayesian-Julia`
@@ -86,6 +86,8 @@ To run the tutorials' code on your computer:
    Pkg.activate(".")
    Pkg.instantiate()
    ```
+
+   This installs the package versions listed in [`Manifest.toml`](Manifest.toml), the same ones that build the website.
 
 Each tutorial is a plain Julia file in the [`_literate`](_literate) folder that you can run line by line.
 
