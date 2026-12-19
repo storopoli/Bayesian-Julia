@@ -6,6 +6,11 @@ on:
       - main
       - master
   workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: "Evaluate every code block, without the outputs of earlier builds"
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -36,6 +41,7 @@ jobs:
           fetch-depth: 0
       # The minor version that `Manifest.toml` was resolved with.
       - name: Install Julia
+        id: julia
         uses: julia-actions/setup-julia@v3
         with:
           version: "1.13"
@@ -90,6 +96,26 @@ jobs:
             ~/.julia/registries
             ~/.julia/scratchspaces
           key: ${{ steps.restore.outputs.cache-primary-key }}
+      # Franklin keeps each code block and its output under `__site/assets`, and
+      # only evaluates a page again when its code changed: an edit to a
+      # `_literate` script evaluates that whole page again, an edit to the prose
+      # alone evaluates nothing. Restoring the outputs of an earlier build thus
+      # skips every page this change leaves alone, which is most of the build.
+      # They are only reused with the same Julia version, packages and data. A
+      # change to any of them builds everything again, and so does running this
+      # workflow by hand with "Evaluate every code block" ticked.
+      - name: Restore code outputs
+        id: restore-outputs
+        if: ${{ !inputs.full_rebuild }}
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            __site/assets/index
+            __site/assets/literate
+            __site/assets/pages
+          key: franklin-${{ runner.os }}-julia-${{ steps.julia.outputs.julia-version }}-${{ hashFiles('Project.toml', 'Manifest.toml', 'datasets/**') }}-${{ hashFiles('index.md', 'pages/**', '_literate/**') }}
+          restore-keys: |
+            franklin-${{ runner.os }}-julia-${{ steps.julia.outputs.julia-version }}-${{ hashFiles('Project.toml', 'Manifest.toml', 'datasets/**') }}-
       # `prerender=false`: the maths and the code highlighting are rendered in the
       # browser by the vendored KaTeX and highlight.js, so Node.js is not needed.
       # When a tutorial code block errors, Franklin prints a warning, publishes the
@@ -102,6 +128,17 @@ jobs:
             using Franklin
             optimize(; prerender=false, minify=false, fail_on_warning=true)' 2>&1 | tee "$RUNNER_TEMP/build.log"
           ! grep -q "Franklin Warning" "$RUNNER_TEMP/build.log"
+      # Saved only after a build without warnings: an output that holds an error
+      # would otherwise be published again by every later build, without warning.
+      - name: Save code outputs
+        if: steps.restore-outputs.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            __site/assets/index
+            __site/assets/literate
+            __site/assets/pages
+          key: franklin-${{ runner.os }}-julia-${{ steps.julia.outputs.julia-version }}-${{ hashFiles('Project.toml', 'Manifest.toml', 'datasets/**') }}-${{ hashFiles('index.md', 'pages/**', '_literate/**') }}
       # External sites often refuse automated requests, so only a broken internal
       # link fails the build.
       - name: Verify links
